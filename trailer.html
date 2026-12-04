@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PRABHAWITH TECHNOLOGY — Official Trailer</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Devanagari:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#07549B;--navy:#06152E;--orange:#F7941D}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;color:#fff;font-family:'Anton','Noto Sans Devanagari',Impact,'Arial Black',sans-serif;overflow:hidden}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:min(100vw,calc(100vh*2.39));aspect-ratio:2.39/1;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#0d3366,var(--navy) 65%,#02060f)}
+@media(max-aspect-ratio:1/1){#stage{width:100vw;aspect-ratio:16/10}}
+#stage.shake{animation:shake .28s}
+@keyframes shake{0%{transform:translate(0)}20%{transform:translate(-1.2%,.8%)}40%{transform:translate(1.1%,-.9%)}60%{transform:translate(-.7%,.5%)}80%{transform:translate(.5%,-.3%)}100%{transform:none}}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#grain{opacity:.16;mix-blend-mode:overlay;image-rendering:pixelated}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000c 100%);pointer-events:none}
+#scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3% 5%;gap:.6vmin;will-change:transform}
+.drift{animation:drift var(--d,3s) linear forwards}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.1)}}
+.xl,.l,.s{animation:slam .32s cubic-bezier(.2,1.5,.4,1) both;text-transform:uppercase;font-weight:900;line-height:1.02}
+.xl{font-size:clamp(34px,15vmin,190px);letter-spacing:.03em;text-shadow:0 0 45px rgba(247,148,29,.5),0 .8vmin 0 #000}
+.l{font-size:clamp(18px,6.4vmin,80px);letter-spacing:.08em;text-shadow:0 .5vmin 0 #000}
+.s{font-size:clamp(10px,2.6vmin,30px);letter-spacing:.32em;color:#8fbdf0;font-family:'Segoe UI',sans-serif;font-weight:800}
+em{color:var(--orange);font-style:normal}
+.fast .xl{animation:slam .25s both,glitch .5s .25s steps(2) 2}
+@keyframes slam{from{transform:scale(2.4);opacity:0;filter:blur(16px)}to{transform:scale(1);opacity:1;filter:blur(0)}}
+@keyframes glitch{0%,100%{text-shadow:0 0 45px rgba(247,148,29,.5)}50%{text-shadow:-.8vmin 0 #f7941d,.8vmin 0 #2f8cff}}
+.pic{width:clamp(70px,26vmin,280px);aspect-ratio:1;border-radius:50%;border:.5vmin solid var(--orange);box-shadow:0 0 60px rgba(247,148,29,.65);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:11vmin;background:linear-gradient(135deg,var(--blue),var(--navy));animation:slam .4s both}
+.pic.sq{border-radius:16px}
+.slash{width:30%;height:.9vmin;background:var(--orange);box-shadow:0 0 20px var(--orange);animation:slash .5s .2s both;transform-origin:left}
+@keyframes slash{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#streak{position:absolute;top:-20%;bottom:-20%;width:14%;left:-30%;background:linear-gradient(90deg,transparent,#f7941dcc,transparent);transform:skewX(-20deg);pointer-events:none;mix-blend-mode:screen}
+#streak.go{animation:streak .5s ease-out}
+@keyframes streak{from{left:-30%}to{left:130%}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#bar{position:absolute;left:0;bottom:0;height:.6vmin;background:var(--orange);width:0;z-index:3}
+#start{position:fixed;inset:0;z-index:9;background:#000e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:20px}
+#start h1{font-size:clamp(28px,7vw,76px);letter-spacing:.08em;font-weight:900}#start p{color:#9fc4ec;font-family:'Segoe UI',sans-serif;font-weight:700}
+button{background:var(--orange);color:#06152E;border:0;border-radius:40px;padding:14px 38px;font-size:20px;font-weight:900;font-family:inherit;letter-spacing:.1em;cursor:pointer}
+#x{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;z-index:10;background:#0008;color:#fff;border:1px solid #fff5;padding:8px 14px;font-size:14px}
+</style></head><body>
+<div id="wrap"><div id="stage"><canvas id="cv"></canvas><div id="scene"></div><div id="streak"></div><canvas id="grain" width="200" height="84"></canvas><div id="vig"></div><div id="flash"></div><div id="bar"></div></div></div>
+<button id="x" onclick="closeT()">✕ CLOSE</button>
+<div id="start"><h1>PRABHAWITH <em>TECHNOLOGY</em></h1><p>OFFICIAL TRAILER · 2:40 · SOUND ON 🔊</p><button id="go">▶ PLAY TRAILER</button></div>
+<div id="warn" style="display:none;position:fixed;bottom:10px;left:0;right:0;z-index:11;text-align:center;color:#F7941D;font:700 14px Segoe UI,sans-serif;padding:0 12px">⚠ Song not found — put trailer-song.mp3 in the same folder as trailer.html</div>
+<audio id="au" src="trailer-song.mp3" preload="auto"></audio>
+<script>
+/* ===== EDIT: your image files (leave '' to show initials) ===== */
+const IMG={logo:'',prathmesh:'',prasad:'',atharv:'',kumbh:'',prathai:'',prabhaai:''};
+/* ================================================================ */
+const T=160.68,$=id=>document.getElementById(id);
+const fmt=x=>x.replace(/\*(.+?)\*/g,'<em>$1</em>');
+const sc=(...a)=>a.map((x,i)=>x[0]=='<'?x:`<div class="${x.split(':')[0]}" style="animation-delay:${i*.08}s">${fmt(x.slice(x.indexOf(':')+1))}</div>`).join('');
+const L=(k,i,sq)=>IMG[k]?`<img class="pic${sq?' sq':''}" src="${IMG[k]}" alt="">`:`<div class="pic${sq?' sq':''}">${i}</div>`;
+const person=(k,i,a,b,r,c)=>sc(L(k,i),'xl:'+a,'l:*'+b+'*','s:'+r,'s:'+c);
+const proj=(k,i,a,b,r)=>sc(L(k,i,1),'xl:'+a,'l:*'+b+'*','s:'+r);
+const logo=sc(L('logo','P'),'xl:PRABHAWITH','l:*TECHNOLOGY*');
+const P=[
+sc('xl:SMART.','l:AI THAT *UNDERSTANDS*','s:PRABHA AI · PRATHAI · COMPT AI'),
+person('prathmesh','PW','PRATHMESH','WANKHEDE','CO-FOUNDER','CREATOR OF PRATHAI'),
+sc('xl:SECURE.','l:YOUR *CLIENT PORTAL*','s:SIGN IN · TRACK · COLLABORATE'),
+proj('kumbh','K','KUMBH','CONNECT','LIVE PROJECT · BY PRASAD BHALEKAR'),
+sc('xl:SEAMLESS.','l:WEBSITES · APPS · *AI*','s:DESIGNED TO FEEL EFFORTLESS'),
+person('prasad','PB','PRASAD','BHALEKAR','CO-FOUNDER','CREATOR OF KUMBH CONNECT'),
+sc('xl:PREMIUM.','l:SMOOTH *MOTION*','s:EVERY PIXEL WITH PURPOSE'),
+proj('prathai','AI','PRATHAI','LIVE PROJECT','BY PRATHMESH WANKHEDE'),
+sc('xl:PRECISE.','l:BUILT WITH *CARE*','s:TECHNOLOGY YOU CAN TRUST'),
+sc(L('prabhaai','☀'),'xl:PRABHA *AI*','l:ASK ANYTHING','s:ALWAYS HERE TO GUIDE YOU'),
+sc('xl:FEARLESS.','l:IDEAS THAT *DON’T WAIT*','s:BORN FROM PASSION'),
+person('atharv','AS','ATHARV','SAKHARE','ASSISTANT DEVELOPER','CREATOR OF COMPT AI')];
+const cuts=[0,4.97,6.15,12,23.36,27.72,32.09,34.25,37.18,40.22,43.21,45.14,47.3,49.11,
+51.69,53.64,56.05,58.21,60.67,62.6,65.04,66.94,69.4,71.59,73.49,75.67,78.14,80.32,82.5,85.75,87.96,90.14,92.32,95.6,98.87,101.45,
+104.33,105.84,107.49,108.69,110.2,111.85,113.36,114.57,116.19,117.68,119.58,121.12,123.02,124.23,125.85,127.41,129.13,130.91,132.68,134.86,137.04,138.9,141.41,143.31,145.5,147.68,149.86,152.04,154.23,156.41,T];
+const fixed={0:sc('s:PRABHAWITH TECHNOLOGY PRESENTS','l:IN A WORLD OF *IDEAS*…'),
+4.97:sc('l:ONE NAME','xl:*RISES*','s:FROM THE DARK'),6.15:logo+sc('s:OFFICIAL TRAILER'),
+12:sc('xl:प्रभा','l:IS ALWAYS WITH *YOU*','s:TECHNOLOGY THAT STANDS BESIDE YOU'),
+23.36:sc('s:TWO FOUNDERS','xl:TWO *VISIONS*','l:ONE MISSION'),
+27.72:person('prathmesh','PW','PRATHMESH','WANKHEDE','CO-FOUNDER','CREATOR OF PRATHAI'),
+32.09:person('prasad','PB','PRASAD','BHALEKAR','CO-FOUNDER','CREATOR OF KUMBH CONNECT'),
+34.25:sc('xl:*BUILD.*','l:IDEAS INTO REALITY','s:WEBSITES · APPS · AI'),
+37.18:sc('xl:*DESIGN.*','l:PREMIUM LOOKS','s:SMOOTH MOTION · MODERN STYLE'),
+40.22:sc('xl:*DEPLOY.*','l:LIVE · FAST · READY','s:FOR THE WORLD'),
+43.21:proj('kumbh','K','KUMBH','CONNECT','LIVE PROJECT · BY PRASAD BHALEKAR'),
+45.14:proj('prathai','AI','PRATHAI','LIVE PROJECT','BY PRATHMESH WANKHEDE'),
+47.3:proj('atharv','C','COMPT','AI','BY ATHARV SACHIN SAKHARE'),
+49.11:sc(L('prabhaai','☀'),'xl:PRABHA *AI*','l:YOUR GUIDE','s:EVERYTHING WE DO · ONE ASSISTANT'),
+104.33:sc('l:THIS IS','xl:*PRABHAWITH*','s:WEBSITES · APPS · AI · CLIENT PORTAL'),
+156.41:sc('xl:प्रभा','l:IS ALWAYS WITH *YOU*'),
+158.3:logo+sc('s:PRABHAWITHTECHNOLOGY@GMAIL.COM')};
+const scenes=[];let pi=0;
+cuts.slice(0,-1).forEach((t,i)=>scenes.push({t,h:fixed[t]||P[pi++%P.length]}));
+scenes.push({t:158.3,h:fixed[158.3]});scenes.sort((a,b)=>a.t-b.t);
+const au=$('au'),sce=$('scene'),fl=$('flash'),bar=$('bar'),cv=$('cv'),cx=cv.getContext('2d'),st=$('stage'),stk=$('streak'),gr=$('grain'),gx=gr.getContext('2d');
+let cur=-1,pulse=0,run=false,fr=0;
+const pts=[...Array(90)].map(()=>({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0015,r:1+Math.random()*2.5,c:Math.random()<.6?'#F7941D':'#4aa3ff'}));
+function size(){cv.width=cv.clientWidth;cv.height=cv.clientHeight}addEventListener('resize',size);
+function find(t){let i=0;while(i+1<scenes.length&&scenes[i+1].t<=t)i++;return i}
+function show(i){cur=i;const s=scenes[i],n=(scenes[i+1]?scenes[i+1].t:T)-s.t,t=s.t,fast=t>=104.3&&t<156;
+ sce.className='';sce.style.setProperty('--d',n+'s');sce.innerHTML=s.h;sce.classList.toggle('fast',fast);void sce.offsetWidth;sce.classList.add('drift');
+ pulse=1;if(t>5){st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');stk.classList.remove('go');void stk.offsetWidth;stk.classList.add('go')}
+ fl.style.transition='none';fl.style.opacity=t>=34?.55:.15;requestAnimationFrame(()=>{fl.style.transition='opacity .4s';fl.style.opacity=0})}
+function draw(){const w=cv.width,h=cv.height;cx.clearRect(0,0,w,h);
+ pts.forEach(p=>{p.y-=p.v*(1+pulse*9);if(p.y<0){p.y=1;p.x=Math.random()}cx.globalAlpha=.3+pulse*.6;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x*w,p.y*h,p.r*(1+pulse*1.6),0,7);cx.fill()});
+ const g=cx.createRadialGradient(w/2,h/2,0,w/2,h/2,w*(.3+pulse*.2));g.addColorStop(0,'rgba(247,148,29,'+(.1+pulse*.28)+')');g.addColorStop(1,'transparent');cx.globalAlpha=1;cx.fillStyle=g;cx.fillRect(0,0,w,h);
+ if(fr%2==0){const d=gx.createImageData(200,84);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}gx.putImageData(d,0,0)}}
+let t0=0;
+function now(){const a=au.currentTime;if(a>0.05&&!au.paused)return a;const e=(performance.now()-t0)/1000;if(e>1.5){$('warn').style.display='block';return e-1.5}return 0}
+function loop(){if(!run)return;fr++;const t=now(),i=find(t);if(i!==cur)show(i);pulse*=.9;draw();bar.style.width=Math.min(100,t/T*100)+'%';
+ sce.style.opacity=t>T-2.5?Math.max(0,(T-t)/2.5):1;if(t>=T+.2){au.onended();return}requestAnimationFrame(loop)}
+$('go').onclick=()=>{$('start').style.display='none';size();try{document.documentElement.requestFullscreen()}catch(e){}au.currentTime=0;const p=au.play();if(p&&p.catch)p.catch(()=>{});t0=performance.now();run=true;cur=-1;loop()};
+au.onended=()=>{if(!run)return;run=false;sce.style.opacity=1;sce.className='';sce.innerHTML=logo+'<button onclick="location.reload()">↻ REPLAY</button>'};
+function closeT(){au.pause();if(document.fullscreenElement)document.exitFullscreen();history.length>1?history.back():location.href='index.html'}
+addEventListener('keydown',e=>{if(e.key=='Escape')closeT()});
+</script></body></html>
